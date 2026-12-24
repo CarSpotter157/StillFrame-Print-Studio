@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f4" />
+  <title>Stillframe — Print Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#studio" aria-label="Stillframe home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-name">stillframe<span class="brand-dot">.</span><small>PRINT STUDIO</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="studio"><span class="nav-icon">✳</span><span>Studio</span></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span><span>My products</span><span class="nav-count" id="library-count">0</span></button>
+      </nav>
+      <div class="side-label side-label-spaced">PUBLISHING</div>
+      <nav class="main-nav" aria-label="Publishing navigation">
+        <button class="nav-item" data-view="connections"><span class="nav-icon">⌁</span><span>Connections</span><span class="connection-dot" id="side-connection-dot"></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-spark">✦</div>
+          <strong>Made to be displayed.</strong>
+          <p>Turn the photographs you love into art worth keeping.</p>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar">S</div>
+          <div><strong>Studio workspace</strong><span>Personal account</span></div>
+          <span class="more-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span><span></span></span> stillframe<span class="brand-dot">.</span></div>
+        <div class="topbar-left"><span class="crumb-muted">Workspace</span><span class="crumb-slash">/</span><strong id="topbar-title">Studio</strong></div>
+        <div class="topbar-right">
+          <div class="system-status"><span class="status-dot" id="top-status-dot"></span><span id="top-status-text">Printify not connected</span></div>
+          <button class="avatar-button" aria-label="Workspace profile">S</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-studio">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+            <h1>Make something <em>worth framing.</em></h1>
+            <p class="page-subtitle">One photograph. Every size. Ready for the wall.</p>
+          </div>
+          <div class="heading-actions"><span class="save-indicator" id="save-indicator"><span class="save-dot"></span> Working locally in this browser</span></div>
+        </div>
+
+        <div class="studio-grid">
+          <div class="workspace-column">
+            <div class="section-heading">
+              <div><span class="step-number">01</span><div><h2>Your photograph</h2><p>Start with the image you want to turn into a print.</p></div></div>
+              <button class="text-button" id="replace-photo" hidden>Replace photo ↗</button>
+            </div>
+            <div class="upload-card" id="upload-card">
+              <input type="file" id="photo-input" accept="image/png,image/jpeg,image/webp" hidden />
+              <div class="upload-empty" id="upload-empty">
+                <div class="upload-icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" /></svg></div>
+                <h3>Drop your photograph here</h3>
+                <p>Or browse files from your computer</p>
+                <button class="button button-dark" id="browse-photo">Choose a photo <span>↗</span></button>
+                <span class="upload-footnote">JPG, PNG or WEBP · Up to 25 MB</span>
+              </div>
+              <div class="photo-workspace" id="photo-workspace" hidden>
+                <div class="photo-toolbar"><div><span class="live-dot"></span><span id="photo-name">photograph.jpg</span></div><span id="photo-dimensions">—</span></div>
+                <div class="photo-stage"><div class="photo-matte" id="photo-matte"><img id="main-photo" alt="Uploaded photograph preview" /></div><div class="stage-caption">ORIGINAL IMAGE</div></div>
+                <div class="photo-meta-row"><div class="file-meta"><span class="file-type">JPG</span><span id="photo-file-size">Ready for editing</span></div><span class="quality-pill" id="quality-pill">Checking resolution</span></div>
+              </div>
+            </div>
+
+            <div class="section-heading crop-heading">
+              <div><span class="step-number">02</span><div><h2>Fit the frame</h2><p>Adjust the focal point. Each size gets its own correctly proportioned crop.</p></div></div>
+            </div>
+            <div class="crop-card">
+              <div class="crop-preview-row">
+                <div class="crop-preview" id="crop-preview"><div class="crop-preview-inner" id="crop-preview-inner"><span>YOUR IMAGE</span></div></div>
+                <div class="crop-copy"><strong>Crop positioning</strong><p>Choose what stays in frame when the shape changes. The original photo is never altered.</p><div class="crop-controls">
+                  <label for="focal-x">Horizontal position <output id="focal-x-value">50%</output></label><input id="focal-x" type="range" min="0" max="100" value="50" />
+                  <label for="focal-y">Vertical position <output id="focal-y-value">50%</output></label><input id="focal-y" type="range" min="0" max="100" value="50" />
+                </div></div>
+              </div>
+              <div class="crop-note"><span>ⓘ</span> Every exported file is cropped independently to the selected print ratio at up to 300 DPI.</div>
+            </div>
+          </div>
+
+          <div class="settings-column">
+            <div class="section-heading"><div><span class="step-number">03</span><div><h2>Build your products</h2><p>Choose print formats and sizes.</p></div></div></div>
+            <div class="product-card">
+              <div class="product-type-tabs" role="tablist" aria-label="Product type">
+                <button class="product-tab active" data-kind="poster" role="tab" aria-selected="true"><span class="tab-icon">▧</span> Fine art prints</button>
+                <button class="product-tab" data-kind="canvas" role="tab" aria-selected="false"><span class="tab-icon">▣</span> Canvas</button>
+              </div>
+              <div class="product-card-body">
+                <div class="catalog-selectors" id="catalog-selectors" hidden>
+                  <label class="field-label" for="blueprint-select">Printify product</label>
+                  <select id="blueprint-select" class="text-input"><option value="">Choose a product</option></select>
+                  <label class="field-label" for="provider-select">Print provider</label>
+                  <select id="provider-select" class="text-input"><option value="">Choose a provider</option></select>
+                  <div class="catalog-hint" id="catalog-hint">Choose a product and provider to load available sizes.</div>
+                  <div class="product-divider"></div>
+                </div>
+                <div class="size-header"><div><strong>Available sizes</strong><span id="size-subtitle">Choose the print sizes you want to offer.</span></div><button class="mini-link" id="select-sizes">Select all</button></div>
+                <div class="size-list" id="size-list"></div>
+                <div class="price-note"><span>↗</span><span>Prices are editable before creating the Printify product. Print costs and shipping are set by your selected provider.</span></div>
+                <div class="product-divider"></div>
+                <label class="field-label" for="product-title">Listing title</label>
+                <input class="text-input" id="product-title" maxlength="140" placeholder="e.g. Red Fox in Winter — Fine Art Photo Print" />
+                <label class="field-label" for="product-description">Description</label>
+                <textarea class="text-area" id="product-description" rows="4" placeholder="Describe the photograph, the setting, and what makes this print special..."></textarea>
+                <label class="field-label" for="product-tags">Tags <span class="label-muted">comma separated</span></label>
+                <input class="text-input" id="product-tags" placeholder="wildlife photography, wall art, nature print" />
+                <div class="canvas-options" id="canvas-options" hidden>
+                  <label class="field-label" for="canvas-sides">Canvas edge treatment</label>
+                  <select id="canvas-sides" class="text-input"><option value="regular">Extend image around the edges</option><option value="mirror">Mirror image on the edges</option></select>
+                </div>
+                <div class="product-actions">
+                  <button class="button button-outline" id="export-files" disabled><span class="download-icon">↓</span> Export print files</button>
+                  <button class="button button-primary" id="create-product" disabled>Create in Printify <span>↗</span></button>
+                </div>
+                <p class="action-footnote" id="action-footnote">Upload a photograph to begin. Connect Printify to create live products.</p>
+              </div>
+            </div>
+            <div class="mini-preview-card">
+              <div class="mini-preview-image" id="mini-preview-image"><div class="mini-frame"><span>STILLFRAME</span></div><div class="mockup-shadow"></div></div>
+              <div class="mini-preview-copy"><span class="eyebrow">A LITTLE PREVIEW</span><strong>Your photograph, ready for the wall.</strong><span>Product mockups become available after creation in Printify.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-heading"><div><div class="eyebrow">YOUR WORK, IN ONE PLACE</div><h1>My <em>products.</em></h1><p class="page-subtitle">Products you have created in this studio.</p></div><button class="button button-dark" data-go-studio>New product <span>↗</span></button></div>
+        <div class="library-grid" id="library-grid"><div class="empty-library"><div class="empty-library-icon">▤</div><h3>Your product library is waiting.</h3><p>Create your first print to see it here.</p><button class="button button-dark" data-go-studio>Start creating <span>↗</span></button></div></div>
+      </section>
+
+      <section class="view" id="view-connections">
+        <div class="page-heading"><div><div class="eyebrow">STORE SETUP</div><h1>Your <em>connections.</em></h1><p class="page-subtitle">Connect the services that turn your photos into products customers can order.</p></div></div>
+        <div class="connections-layout">
+          <div class="connection-card">
+            <div class="connection-card-top"><div class="service-icon printify-icon">P</div><div class="connection-name"><h2>Printify</h2><p>Print-on-demand production and fulfillment</p></div><span class="connection-badge" id="printify-badge">Not connected</span></div>
+            <div class="connection-body"><p>Printify stores your print files, creates product variants, and routes orders to a print provider. The API token stays on the server; it is never sent to this browser.</p>
+              <div class="setup-steps"><div class="setup-step"><span>1</span><div><strong>Create a Personal Access Token</strong><p>The shop owner generates a token in Printify and grants only the scopes needed for shops, catalog, products, and uploads.</p><a href="https://printify.com/app/account/api" target="_blank" rel="noreferrer">Open Printify token settings ↗</a></div></div><div class="setup-step"><span>2</span><div><strong>Add it to your app host</strong><p>Set <code>PRINTIFY_API_TOKEN</code> and a private <code>APP_PASSWORD</code> in the server environment. Do not paste the token into Google Sites, this page, or a public code file.</p></div></div><div class="setup-step"><span>3</span><div><strong>Connect an Etsy shop inside Printify</strong><p>In Printify, connect the Etsy store you want to fulfill. Then refresh this page to choose the matching Printify shop.</p><a href="https://printify.com/app/stores" target="_blank" rel="noreferrer">Open Printify stores ↗</a></div></div></div>
+              <div class="shop-picker-wrap"><label class="field-label" for="shop-select">Printify shop</label><div class="shop-picker-line"><select id="shop-select" class="text-input"><option value="">Connect Printify to load your shops</option></select><button class="button button-outline button-small" id="refresh-shops">Refresh</button></div><div class="shop-channel-note" id="shop-channel-note">Your selected shop's sales channel will appear here.</div></div>
+            </div>
+          </div>
+          <div class="connection-card etsy-card">
+            <div class="connection-card-top"><div class="service-icon etsy-icon">E</div><div class="connection-name"><h2>Etsy</h2><p>Your storefront and customer marketplace</p></div><span class="connection-badge neutral" id="etsy-badge">Via Printify</span></div>
+            <div class="etsy-explainer"><div class="etsy-callout-icon">i</div><div><strong>What the Etsy connection does</strong><p>Connect Etsy from inside Printify, then select that Etsy-connected Printify shop above. This app can create products in Printify. The current Printify public API does not independently create and activate Etsy listings, so this app will not pretend a product is live on Etsy until that separate step is completed.</p></div></div>
+            <a class="external-resource" href="https://help.printify.com/hc/en-us/articles/4483604168337-How-can-I-connect-my-Etsy-store-to-Printify" target="_blank" rel="noreferrer"><span>Read Printify's Etsy connection guide</span><span>↗</span></a>
+            <div class="adult-note"><span>◎</span><p>Account authorization and shop settings should be handled by the adult who owns and manages the shop.</p></div>
+          </div>
+        </div>
+        <div class="security-strip"><span class="security-lock">♢</span><div><strong>Credentials stay private.</strong><p>API tokens are stored in the server environment, never in browser code or your Google Sites embed.</p></div></div>
+      </section>
+
+      <footer class="app-footer"><span>stillframe<span class="brand-dot">.</span> <span class="footer-muted">A quieter way to make more of your photographs.</span></span><span>PRINT STUDIO <span class="footer-divider">/</span> VERSION 1.0</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-backdrop" id="login-modal" hidden>
+    <form class="result-modal login-modal" id="login-form">
+      <div class="result-icon">⌑</div><div class="eyebrow">PRIVATE WORKSPACE</div><h2>Welcome back.</h2><p>This studio is protected. Enter the workspace password set by the shop owner.</p>
+      <label class="field-label" for="studio-password">Studio password</label><input class="text-input" id="studio-password" type="password" autocomplete="current-password" required />
+      <div class="login-error" id="login-error"></div><button class="button button-dark" type="submit" id="login-submit">Unlock studio <span>↗</span></button>
+    </form>
+  </div>
+  <div class="modal-backdrop" id="product-modal" hidden>
+    <div class="result-modal"><button class="modal-close" id="close-modal" aria-label="Close">×</button><div class="result-icon">✓</div><div class="eyebrow">PRODUCT CREATED</div><h2>Your product is in Printify.</h2><p id="modal-summary">The product was created successfully.</p><div class="result-details" id="result-details"></div><div class="result-actions"><button class="button button-dark" id="view-library-after-create">View my products</button><button class="button button-outline" id="keep-creating">Keep creating</button></div><p class="modal-disclaimer">This confirms product creation in Printify, not an active Etsy listing. Complete the Etsy publishing step in the Printify workflow.</p></div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
